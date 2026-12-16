@@ -122,14 +122,15 @@ Format: JSON array
 
 **Usage:** Generate IT certification practice questions
 
-### 2. AI-generated Gacha (Root page)
+### 2. Fortune Aquarium (Root page)
 
 **Files:**
 - `public/index.html` and `public/gacha.js` - Gacha interface
-- `gacha-prompt.md` - Defines the generated item, fortune, and mission
+- `gacha-prompt.md` - Defines generated residents and decorations
 
-**Usage:** The server draws the rarity, then asks the configured LLM to create the rest of the result.
-The gacha uses the same provider and API key configuration as the quiz API.
+**Usage:** Each draw has a 40% chance to add a resident and a 60% chance to add a decoration to the current aquarium. Rarity is selected on the server; the configured LLM creates the item, and resident personalities shape their movement and interactions.
+
+Aquariums can be arranged, published under a nickname, browsed in the public gallery, and liked. The gallery is ranked by published fortune score, with likes and publication date breaking ties. A published aquarium shows a fortune summary based on the published collection; discarding a resident slightly lowers the next published fortune score. Aquarium data is stored in `.data/aquariums.json`; each browser tab has its own anonymous owner session, which survives reloads in that tab and normally resets when the tab closes. A new tab gets a separate owner session. Published aquariums remain in the gallery.
 
 ### 3. Translation App (Example)
 

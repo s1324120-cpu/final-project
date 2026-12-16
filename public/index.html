@@ -2,102 +2,254 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6f0e8">
-    <meta name="description" content="何が出るかは運しだい。今日の運勢と、ちょっと変な行動を引いてみよう。">
-    <title>なんでも運命ガチャ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e7f8f5">
+    <meta name="description" content="ガチャで住人や内装との出会いを集めて、自分だけの水槽をつくろう。">
+    <title>運命のガチャ</title>
     <link rel="stylesheet" href="gacha.css">
 </head>
 <body>
-    <main class="page-shell">
+    <div class="site-shell">
         <header class="topbar">
-            <a class="brand" href="/" aria-label="なんでも運命ガチャ ホーム">
-                <span class="brand-mark" aria-hidden="true">◎</span>
-                <span>なんでも運命ガチャ</span>
+            <a class="brand" href="/" aria-label="運命の水槽 ホーム">
+                <span class="brand-mark" aria-hidden="true">◉</span>
+                <span>運命の水槽</span>
             </a>
-            <span class="today" id="today"></span>
+            <div class="topbar-right">
+                <span class="today" id="today"></span>
+            </div>
         </header>
 
-        <section class="intro" aria-labelledby="page-title">
-            <p class="eyebrow"><span class="sparkle" aria-hidden="true">✳</span> YOUR DAY, BY CHANCE</p>
-            <h1 id="page-title">今日の運命、<br><span>回してみる？</span></h1>
-            <p class="intro-copy">何が出ても、今日のあなたへのメッセージ。<br>アイテムと運勢、謎に具体的なミッションをAIが毎回つくります。</p>
-        </section>
+        <main>
+            <section class="intro" aria-labelledby="page-title">
+                <p class="eyebrow"><span aria-hidden="true">✳</span> A LITTLE WORLD OF YOUR OWN</p>
+                <h1 id="page-title">運命のガチャ<span>。</span></h1>
+                <p class="intro-copy">住人や内装との出会いを集めて、<br class="mobile-break">自分だけの水槽をつくろう。</p>
+            </section>
 
-        <section class="machine-area" id="machineArea" aria-label="ガチャ">
-            <div class="orbit orbit-one" aria-hidden="true"></div>
-            <div class="orbit orbit-two" aria-hidden="true"></div>
-            <span class="deco deco-star" aria-hidden="true">✦</span>
-            <span class="deco deco-dot" aria-hidden="true">✳</span>
-            <div class="machine" id="machine">
-                <div class="machine-top"><span>LUCKY / RANDOM / TODAY</span><i aria-hidden="true"></i></div>
-                <div class="machine-window">
-                    <div class="capsule" id="capsule" aria-hidden="true">
-                        <span class="capsule-shine"></span>
-                        <span class="capsule-seam"></span>
-                        <span class="capsule-face">?</span>
+            <nav class="view-tabs" aria-label="表示する画面">
+                <button class="view-tab is-active" id="gachaTab" type="button" aria-current="page">ガチャ</button>
+                <button class="view-tab" id="myTab" type="button">わたしの水槽</button>
+                <button class="view-tab" id="galleryTab" type="button">みんなの水槽</button>
+            </nav>
+
+            <section class="view-section gacha-view" id="gachaView" aria-labelledby="gacha-heading">
+                <div class="gacha-hero">
+                    <div class="gacha-copy">
+                        <p class="eyebrow">YOUR NEXT ENCOUNTER</p>
+                        <h2 id="gacha-heading">次は、どんな出会い？</h2>
+                        <p>住人40%・内装60%の確率で登場。<br>出会いを重ねて、自分だけの水槽をつくろう。</p>
+                        <div class="rarity-odds" aria-label="レア度ごとの排出率">
+                            <span><strong>N</strong> 30%</span>
+                            <span><strong>R</strong> 30%</span>
+                            <span><strong>SR</strong> 30%</span>
+                            <span class="odds-ssr"><strong>SSR</strong> 10%</span>
+                        </div>
+                        <button class="draw-button" id="drawButton" type="button" disabled>
+                            <span class="draw-icon" aria-hidden="true">↻</span>
+                            <span id="drawButtonLabel">ガチャを回す</span>
+                            <span class="draw-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <p class="status-message" id="gachaStatusMessage" role="status" aria-live="polite"></p>
                     </div>
-                    <span class="window-label" id="windowLabel">なにが出るかな</span>
+                    <div class="gacha-visual" aria-hidden="true">
+                        <span class="gacha-orbit orbit-a"></span>
+                        <span class="gacha-orbit orbit-b"></span>
+                        <span class="gacha-sparkle sparkle-a">✦</span>
+                        <span class="gacha-sparkle sparkle-b">✧</span>
+                        <span class="gacha-bubble bubble-a"></span>
+                        <span class="gacha-bubble bubble-b"></span>
+                        <div class="gacha-capsule">
+                            <span class="capsule-top"></span>
+                            <span class="capsule-bottom"></span>
+                            <span class="capsule-seam"></span>
+                            <span class="capsule-window">✧</span>
+                        </div>
+                        <span class="gacha-visual-label">ONE DRAW, A NEW WORLD</span>
+                        <span class="gacha-loading-label">新しい出会いを探しています</span>
+                    </div>
                 </div>
-                <div class="machine-base">
-                    <div class="dial" aria-hidden="true"><span></span></div>
-                    <div class="prize-slot" aria-hidden="true"></div>
+                <div class="gacha-footer">
+                    <p><span class="eyebrow">YOUR COLLECTION</span><strong id="gachaCollectionCount">0</strong><span>個の出会いを集めています</span></p>
+                    <button class="button button-soft" id="gachaAquariumButton" type="button">水槽へ移動 <span aria-hidden="true">→</span></button>
                 </div>
-            </div>
-            <span class="ground-shadow" aria-hidden="true"></span>
-        </section>
+            </section>
 
-        <div class="draw-area">
-            <button class="draw-button" id="drawButton" type="button">
-                <span class="button-icon" aria-hidden="true">↻</span>
-                <span>運命をまわす</span>
-                <span class="button-arrow" aria-hidden="true">→</span>
-            </button>
-            <p class="draw-note" id="drawNote">1日何回でもどうぞ。運命は何度でも変わる。</p>
-        </div>
-
-        <section class="result" id="result" aria-live="polite" aria-atomic="true" hidden>
-            <div class="result-heading">
-                <p class="eyebrow">TODAY'S PICK</p>
-                <span class="rarity-badge" id="rarityBadge">
-                    <span class="rating-stars" aria-hidden="true"><span class="rating-filled" id="ratingFilled"></span><span class="rating-empty" id="ratingEmpty"></span></span>
-                    <span id="rarityText"></span>
-                </span>
-            </div>
-            <div class="prize-title-row">
-                <button class="prize-emoji" id="prizeEmoji" type="button" aria-label="演出をもう一度見る"></button>
-                <div>
-                    <p class="prize-type" id="prizeType"></p>
-                    <h2 id="prizeName"></h2>
-                    <p class="prize-replay-hint">タップで演出をもう一度見る</p>
+            <section class="view-section" id="myView" aria-labelledby="my-heading" hidden>
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MY AQUARIUM</p>
+                        <h2 id="my-heading">わたしの水槽</h2>
+                        <p class="section-copy" id="tankStatus">水槽に住人や内装を迎えてみましょう。</p>
+                    </div>
+                    <div class="heading-actions">
+                        <button class="button button-soft" id="editButton" type="button" disabled>
+                            配置を編集
+                        </button>
+                        <button class="button button-dark" id="publishButton" type="button" disabled>
+                            水槽を公開する
+                        </button>
+                    </div>
                 </div>
-            </div>
-            <div class="result-divider"><span>YOUR FORTUNE</span><i></i></div>
-            <div class="fortune-line">
-                <span class="fortune-icon" aria-hidden="true">☀</span>
-                <div><p class="detail-label">今日の運勢</p><p class="fortune-text" id="fortune"></p></div>
-            </div>
-            <div class="mission-card">
-                <div class="mission-head"><span aria-hidden="true">↗</span><p class="detail-label">今日のミッション</p></div>
-                <p class="mission-text" id="mission"></p>
-            </div>
-            <p class="result-footnote">※レア度は偶然、アイテム・運勢・ミッションはAIが生成します。</p>
-        </section>
 
-        <footer><span>NO WRONG ANSWERS, JUST WEIRD DAYS.</span><span>✳</span></footer>
-    </main>
-    <div class="reveal-overlay" id="revealOverlay" role="dialog" aria-modal="true" aria-label="アイテム登場演出" aria-hidden="true" hidden>
-        <div class="reveal-stage">
-            <p class="reveal-rarity" id="revealRarity"></p>
-            <div class="reveal-stars" id="revealStars" role="img">
-                <span class="reveal-stars-filled" id="revealStarsFilled"></span><span class="reveal-stars-empty" id="revealStarsEmpty"></span>
-            </div>
-            <span class="reveal-emoji" id="revealEmoji" aria-hidden="true"></span>
-            <p class="reveal-type" id="revealType"></p>
-            <p class="reveal-name" id="revealName"></p>
-        </div>
-        <button class="reveal-close" id="revealClose" type="button" aria-label="演出を閉じる">×</button>
+                <div class="tank-stats" aria-label="水槽の内容">
+                    <span><i class="stat-dot resident-dot"></i>住人 <strong id="residentCount">0</strong></span>
+                    <span><i class="stat-dot decor-dot"></i>内装 <strong id="decorCount">0</strong></span>
+                    <span class="tank-publish-state" id="publishState">まだ非公開</span>
+                </div>
+
+                <div class="water-tank own-tank" id="ownTank" aria-label="自分の水槽。水槽をタップすると近くの住人が集まります。" tabindex="0">
+                    <div class="tank-waterline" aria-hidden="true"></div>
+                    <div class="tank-shimmer shimmer-one" aria-hidden="true"></div>
+                    <div class="tank-shimmer shimmer-two" aria-hidden="true"></div>
+                    <div class="tank-bubble bubble-one" aria-hidden="true"></div>
+                    <div class="tank-bubble bubble-two" aria-hidden="true"></div>
+                    <div class="tank-bubble bubble-three" aria-hidden="true"></div>
+                    <div class="tank-plant plant-left" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="tank-plant plant-right" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="tank-gravel" aria-hidden="true"></div>
+                    <div class="tank-items" id="tankItems"></div>
+                    <div class="tank-empty" id="tankEmpty">
+                        <span class="empty-shell" aria-hidden="true">◌</span>
+                        <strong>水槽はまだ静かです</strong>
+                        <span>ガチャを回して、最初の住人を迎えよう。</span>
+                    </div>
+                    <div class="encounter-bubble" id="encounterBubble" aria-live="polite" hidden></div>
+                    <div class="selection-toolbar" id="selectionToolbar" hidden>
+                        <span id="selectionLabel"></span>
+                        <button id="rotateButton" type="button" aria-label="選択した内装を回転">⟳</button>
+                        <button id="discardSelectionButton" class="discard-icon-button" type="button" aria-label="選択した内装をごみに捨てる" title="ごみに捨てる">🗑</button>
+                    </div>
+                </div>
+
+                <div class="tank-caption">
+                    <span id="editHint">水槽をタップすると近くの住人が集まります。住人たちは内装にも興味津々です。</span>
+                    <span id="tankLikes" hidden></span>
+                </div>
+
+                <p class="status-message" id="tankStatusMessage" role="status" aria-live="polite"></p>
+
+            </section>
+
+            <section class="view-section gallery-section" id="galleryView" aria-labelledby="gallery-heading" hidden>
+                <div class="section-heading gallery-heading">
+                    <div>
+                        <p class="eyebrow">AQUARIUM GALLERY</p>
+                        <h2 id="gallery-heading">みんなの水槽</h2>
+                        <p class="section-copy">公開された小さな世界を訪ねてみよう。</p>
+                    </div>
+                    <div class="gallery-rank"><span aria-hidden="true">✧</span> 水槽運の高い順</div>
+                </div>
+                <div class="gallery-list" id="galleryList"></div>
+                <div class="gallery-empty" id="galleryEmpty" hidden>
+                    <span aria-hidden="true">◌</span>
+                    <strong>まだ公開された水槽はありません</strong>
+                    <p>最初の水槽を公開して、みんなを迎えよう。</p>
+                    <button class="button button-dark" id="backToTankButton" type="button">自分の水槽へ</button>
+                </div>
+                <p class="status-message" id="galleryStatus" role="status" aria-live="polite"></p>
+            </section>
+        </main>
+
+        <footer>
+            <span>SMALL WORLDS, STRANGE FRIENDS.</span>
+            <span aria-hidden="true">✳</span>
+        </footer>
     </div>
+
+    <dialog class="modal result-modal" id="resultDialog" aria-labelledby="resultName">
+        <form method="dialog">
+            <button class="modal-close" aria-label="閉じる">×</button>
+        </form>
+        <div class="result-sparkles" aria-hidden="true">✦　✧　✦</div>
+        <p class="eyebrow" id="resultKind"></p>
+        <div id="resultSprite" class="result-sprite" aria-hidden="true"></div>
+        <div class="rarity-pill" id="resultRarity"></div>
+        <div class="stars" id="resultStars" aria-label="レア度"></div>
+        <p class="result-type" id="resultType"></p>
+        <h2 id="resultName"></h2>
+        <p class="result-description" id="resultDescription"></p>
+        <button class="button button-dark result-done" id="resultDone" type="button">ガチャに戻る</button>
+    </dialog>
+
+    <dialog class="modal item-detail-modal" id="itemDetailDialog" aria-labelledby="itemDetailName">
+        <button class="modal-close" id="itemDetailClose" type="button" aria-label="閉じる">×</button>
+        <p class="eyebrow" id="itemDetailKind">水槽の住人</p>
+        <div class="item-detail-sprite" id="itemDetailSprite" aria-hidden="true"></div>
+        <p class="item-detail-type" id="itemDetailType"></p>
+        <h2 id="itemDetailName"></h2>
+        <p class="item-detail-description" id="itemDetailDescription"></p>
+        <button class="button item-detail-discard" id="itemDetailDiscard" type="button" hidden>ごみに捨てる</button>
+        <button class="button button-dark item-detail-done" id="itemDetailDone" type="button">水槽にもどる</button>
+    </dialog>
+
+    <dialog class="modal publish-modal" id="publishDialog" aria-labelledby="publishHeading">
+        <button class="modal-close" id="publishClose" type="button" aria-label="閉じる">×</button>
+        <p class="eyebrow">SHARE YOUR LITTLE WORLD</p>
+        <h2 id="publishHeading">水槽に名前をつけて公開</h2>
+        <p class="modal-copy">公開すると、ほかの人が水槽と水槽運を見られるようになります。一度公開した水槽は一覧に残り、取り下げられません。</p>
+        <label class="field-label" for="nicknameInput">ニックネーム</label>
+        <input class="nickname-input" id="nicknameInput" name="nickname" maxlength="24" autocomplete="nickname" placeholder="水槽の持ち主の名前">
+        <p class="modal-error" id="publishError" role="alert"></p>
+        <div class="modal-actions">
+            <button class="button button-soft" id="publishCancel" type="button">あとで</button>
+            <button class="button button-dark" id="publishConfirm" type="button">公開する</button>
+        </div>
+    </dialog>
+
+    <dialog class="modal luck-reveal-modal" id="luckRevealDialog" aria-labelledby="luckRevealHeading" aria-live="polite">
+        <div class="luck-reveal-content">
+            <span class="luck-reveal-orb" aria-hidden="true">✧</span>
+            <p class="eyebrow">AQUARIUM LUCK</p>
+            <h2 id="luckRevealHeading">水槽を査定中…</h2>
+            <div class="luck-assessment" id="luckAssessment" aria-busy="true">
+                <p class="luck-reveal-copy">住人や内装の相性を見ています</p>
+            </div>
+            <div class="luck-reveal-result" id="luckRevealResult" hidden>
+                <p class="luck-reveal-intro">総合運勢</p>
+                <h3><span id="luckRevealGrade"></span><small> 水槽運</small></h3>
+                <p class="luck-reveal-copy" id="luckRevealComment"></p>
+                <button class="button button-dark" id="luckRevealDone" type="button">水槽にもどる</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="modal detail-modal" id="detailDialog" aria-labelledby="detailNickname">
+        <button class="modal-close detail-close" id="detailClose" type="button" aria-label="閉じる">×</button>
+        <div class="detail-header">
+            <p class="eyebrow">A LITTLE WORLD</p>
+            <h2 id="detailNickname"></h2>
+            <p class="detail-count" id="detailCounts"></p>
+        </div>
+        <div class="water-tank public-tank" id="detailTank" aria-label="訪問中の水槽">
+            <div class="tank-waterline" aria-hidden="true"></div>
+            <div class="tank-shimmer shimmer-one" aria-hidden="true"></div>
+            <div class="tank-shimmer shimmer-two" aria-hidden="true"></div>
+            <div class="tank-bubble bubble-one" aria-hidden="true"></div>
+            <div class="tank-bubble bubble-two" aria-hidden="true"></div>
+            <div class="tank-bubble bubble-three" aria-hidden="true"></div>
+            <div class="tank-plant plant-left" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="tank-plant plant-right" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="tank-gravel" aria-hidden="true"></div>
+            <div class="tank-items" id="detailItems"></div>
+        </div>
+        <article class="luck-card detail-luck" id="detailLuckCard">
+            <div class="luck-orb" aria-hidden="true">✧</div>
+            <div>
+                <p class="eyebrow">AQUARIUM LUCK</p>
+                <h3><span id="detailLuckGrade"></span><small> 水槽運</small></h3>
+                <p id="detailLuckComment"></p>
+            </div>
+        </article>
+        <div class="detail-footer">
+            <span id="detailLikeCount">♡ 0</span>
+            <button class="button like-button" id="likeButton" type="button">
+                <span aria-hidden="true">♡</span> いいね
+            </button>
+        </div>
+        <p class="detail-note" id="detailNote"></p>
+    </dialog>
+
     <script src="gacha.js" defer></script>
 </body>
 </html>
