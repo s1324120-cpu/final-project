@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f0e8">
+    <meta name="description" content="何が出るかは運しだい。今日の運勢と、ちょっと変な行動を引いてみよう。">
+    <title>なんでも運命ガチャ</title>
+    <link rel="stylesheet" href="gacha.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="なんでも運命ガチャ ホーム">
+                <span class="brand-mark" aria-hidden="true">◎</span>
+                <span>なんでも運命ガチャ</span>
+            </a>
+            <span class="today" id="today"></span>
+        </header>
+
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow"><span class="sparkle" aria-hidden="true">✳</span> YOUR DAY, BY CHANCE</p>
+            <h1 id="page-title">今日の運命、<br><span>回してみる？</span></h1>
+            <p class="intro-copy">何が出ても、今日のあなたへのメッセージ。<br>アイテムと運勢、謎に具体的なミッションをAIが毎回つくります。</p>
+        </section>
+
+        <section class="machine-area" id="machineArea" aria-label="ガチャ">
+            <div class="orbit orbit-one" aria-hidden="true"></div>
+            <div class="orbit orbit-two" aria-hidden="true"></div>
+            <span class="deco deco-star" aria-hidden="true">✦</span>
+            <span class="deco deco-dot" aria-hidden="true">✳</span>
+            <div class="machine" id="machine">
+                <div class="machine-top"><span>LUCKY / RANDOM / TODAY</span><i aria-hidden="true"></i></div>
+                <div class="machine-window">
+                    <div class="capsule" id="capsule" aria-hidden="true">
+                        <span class="capsule-shine"></span>
+                        <span class="capsule-seam"></span>
+                        <span class="capsule-face">?</span>
+                    </div>
+                    <span class="window-label" id="windowLabel">なにが出るかな</span>
+                </div>
+                <div class="machine-base">
+                    <div class="dial" aria-hidden="true"><span></span></div>
+                    <div class="prize-slot" aria-hidden="true"></div>
+                </div>
+            </div>
+            <span class="ground-shadow" aria-hidden="true"></span>
+        </section>
+
+        <div class="draw-area">
+            <button class="draw-button" id="drawButton" type="button">
+                <span class="button-icon" aria-hidden="true">↻</span>
+                <span>運命をまわす</span>
+                <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="draw-note" id="drawNote">1日何回でもどうぞ。運命は何度でも変わる。</p>
+        </div>
+
+        <section class="result" id="result" aria-live="polite" aria-atomic="true" hidden>
+            <div class="result-heading">
+                <p class="eyebrow">TODAY'S PICK</p>
+                <span class="rarity-badge" id="rarityBadge">
+                    <span class="rating-stars" aria-hidden="true"><span class="rating-filled" id="ratingFilled"></span><span class="rating-empty" id="ratingEmpty"></span></span>
+                    <span id="rarityText"></span>
+                </span>
+            </div>
+            <div class="prize-title-row">
+                <button class="prize-emoji" id="prizeEmoji" type="button" aria-label="演出をもう一度見る"></button>
+                <div>
+                    <p class="prize-type" id="prizeType"></p>
+                    <h2 id="prizeName"></h2>
+                    <p class="prize-replay-hint">タップで演出をもう一度見る</p>
+                </div>
+            </div>
+            <div class="result-divider"><span>YOUR FORTUNE</span><i></i></div>
+            <div class="fortune-line">
+                <span class="fortune-icon" aria-hidden="true">☀</span>
+                <div><p class="detail-label">今日の運勢</p><p class="fortune-text" id="fortune"></p></div>
+            </div>
+            <div class="mission-card">
+                <div class="mission-head"><span aria-hidden="true">↗</span><p class="detail-label">今日のミッション</p></div>
+                <p class="mission-text" id="mission"></p>
+            </div>
+            <p class="result-footnote">※レア度は偶然、アイテム・運勢・ミッションはAIが生成します。</p>
+        </section>
+
+        <footer><span>NO WRONG ANSWERS, JUST WEIRD DAYS.</span><span>✳</span></footer>
+    </main>
+    <div class="reveal-overlay" id="revealOverlay" role="dialog" aria-modal="true" aria-label="アイテム登場演出" aria-hidden="true" hidden>
+        <div class="reveal-stage">
+            <p class="reveal-rarity" id="revealRarity"></p>
+            <div class="reveal-stars" id="revealStars" role="img">
+                <span class="reveal-stars-filled" id="revealStarsFilled"></span><span class="reveal-stars-empty" id="revealStarsEmpty"></span>
+            </div>
+            <span class="reveal-emoji" id="revealEmoji" aria-hidden="true"></span>
+            <p class="reveal-type" id="revealType"></p>
+            <p class="reveal-name" id="revealName"></p>
+        </div>
+        <button class="reveal-close" id="revealClose" type="button" aria-label="演出を閉じる">×</button>
+    </div>
+    <script src="gacha.js" defer></script>
+</body>
+</html>
